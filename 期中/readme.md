@@ -6,5 +6,5 @@
 4          | 第3 章除 PC | 是 |      |  [03](https://github.com/gary3927/_co/tree/main/03) | 
 5          | 第 4 章 | 是 |  | [04](https://github.com/gary3927/_co/tree/main/04) | 
 6          | HackCPU 電路圖 | 是 |  |[電路圖](https://github.com/gary3927/_co/tree/main/%E9%9B%BB%E8%B7%AF%E5%9C%96) | 
-7          | 第 5 章 | 否 |  |   | 
+7          | 第 5 章 | 否 |  |[05](https://github.com/gary3927/_co/tree/main/05)   | 
 8          | EDA 軟體報告 | 是 |   |https://github.com/gary3927/_co/blob/main/hw08/readme.md | 
