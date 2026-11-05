@@ -19,5 +19,26 @@ CHIP Computer {
     IN reset;
 
     PARTS:
-    // Put your code here:
+    // 1. ROM32K: Stores the program code.
+    // Driven by the Program Counter (pc) outputted from the CPU.
+    ROM32K(address=pc, out=instruction);
+
+    // 2. CPU: Executes instructions and interacts with memory.
+    CPU(
+        inM=memOut, 
+        instruction=instruction, 
+        reset=reset, 
+        outM=outM, 
+        writeM=writeM, 
+        addressM=addressM, 
+        pc=pc
+    );
+
+    // 3. Memory: Contains RAM16K, Screen, and Keyboard.
+    Memory(
+        in=outM, 
+        load=writeM, 
+        address=addressM, 
+        out=memOut
+    );
 }
