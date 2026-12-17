@@ -52,7 +52,8 @@ python 08/VMTranslator.py 08/FunctionCalls/FibonacciElement
 
 ## 測試驗證結果
 
-所有產生的 `.asm` 檔案皆已透過官方 **CPU Emulator (2.5)** 載入對應的 `.tst` 測試腳本執行驗證，結果全數通過（`End of script - Comparison ended successfully`）：
+所有產生的 `.asm` 檔案皆已透過官方 **CPU Emulator (2.5)** 載入對
+應的 `.tst` 測試腳本執行驗證，結果全數通過（`End of script - Comparison ended successfully`）：
 
 * **ProgramFlow**
   * `BasicLoop.tst`：通過

@@ -1,0 +1,130 @@
+/** DodgeGame: move left/right to avoid falling blocks. */
+class DodgeGame {
+    field int playerX;
+    field int blockX;
+    field int blockY;
+    field int score;
+    field int speed;
+    field boolean exit;
+    field int seed;
+
+    constructor DodgeGame new() {
+        let playerX = 240;
+        let blockX = 100;
+        let blockY = 0;
+        let score = 0;
+        let speed = 4;
+        let exit = false;
+        let seed = 17;
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method int rand(int range) {
+        let seed = (seed * 181) + 29;
+        if (seed < 0) { let seed = 0 - seed; }
+        return seed - ((seed / range) * range);
+    }
+
+    method void drawPlayer() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(playerX, 230, playerX + 30, 250);
+        return;
+    }
+
+    method void erasePlayer() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(playerX, 230, playerX + 30, 250);
+        return;
+    }
+
+    method void drawBlock() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(blockX, blockY, blockX + 20, blockY + 20);
+        return;
+    }
+
+    method void eraseBlock() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(blockX, blockY, blockX + 20, blockY + 20);
+        return;
+    }
+
+    method void drawScore() {
+        do Output.moveCursor(0, 0);
+        do Output.printString("Score: ");
+        do Output.printInt(score);
+        do Output.printString("   (Q to quit, arrows to move)");
+        return;
+    }
+
+    method void resetBlock() {
+        let blockY = 0;
+        let blockX = rand(480) + 10;
+        let score = score + 1;
+        if ((score - ((score / 5) * 5)) = 0) {
+            if (speed < 10) { let speed = speed + 1; }
+        }
+        return;
+    }
+
+    method boolean hit() {
+        if ((blockY + 20) < 230) { return false; }
+        if (blockY > 250) { return false; }
+        if ((blockX + 20) < playerX) { return false; }
+        if (blockX > (playerX + 30)) { return false; }
+        return true;
+    }
+
+    method void run() {
+        var char key;
+        do Screen.clearScreen();
+        do drawScore();
+        do drawPlayer();
+        do drawBlock();
+
+        while (~exit) {
+            let key = Keyboard.keyPressed();
+            if (key = 81) { let exit = true; }          // q
+            if (key = 130) {                               // left
+                if (playerX > 4) {
+                    do erasePlayer();
+                    let playerX = playerX - 8;
+                    do drawPlayer();
+                }
+            }
+            if (key = 132) {                               // right
+                if (playerX < 476) {
+                    do erasePlayer();
+                    let playerX = playerX + 8;
+                    do drawPlayer();
+                }
+            }
+
+            do eraseBlock();
+            let blockY = blockY + speed;
+            if (blockY > 235) {
+                do resetBlock();
+                do drawScore();
+            } else {
+                do drawBlock();
+            }
+
+            if (hit()) {
+                do Output.moveCursor(11, 22);
+                do Output.printString("GAME OVER!");
+                do Output.moveCursor(12, 20);
+                do Output.printString("Final score: ");
+                do Output.printInt(score);
+                let exit = true;
+            }
+
+            do Sys.wait(30);
+        }
+        return;
+    }
+}
